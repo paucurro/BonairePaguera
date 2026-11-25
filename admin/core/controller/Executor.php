@@ -10,7 +10,11 @@ class Executor
         if (Core::$debug_sql) {
             print "<pre>" . $sql . "</pre>";
         }
-        return array($con->query($sql), $con->insert_id);
+        $result = $con->query($sql);
+        if ($result === false) {
+            error_log('SQL error: ' . $con->error . ' | ' . substr($sql, 0, 300));
+        }
+        return array($result, $con->insert_id);
     }
 }
 

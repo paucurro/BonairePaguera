@@ -58,7 +58,10 @@ class PostData
             . '","' . self::esc($this->content_de)
             . '",' . (int)$this->category_id
             . ',' . (int)$this->destination
-            . ',"' . self::esc($this->image) . '",NOW())';
+            . ',"' . self::esc($this->image) . '"'
+            . ',' . self::dt($this->publish_at)
+            . ',' . self::dt($this->expires_at)
+            . ',NOW())';
         return Executor::doit($sql);
     }
 
